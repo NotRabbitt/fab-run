@@ -6,6 +6,22 @@ A 10-minute web game about how a chip gets made, and who makes it. Players are f
 
 Why it matters: about 67,000 U.S. chip jobs could go unfilled by 2030 (SIA and Oxford Economics, 2023), and Onto Innovation, KLA, Lam Research and Applied Materials are about 90 minutes from campus. Angel interned on the manufacturing floor at Onto, around metrology tools.
 
+## Playtest version (Angel approved Nov 21, 2026: "OK, build five")
+
+This section wins over the rest of the spec until the Dec 2 presentation. The original plan stays below as the record of what was promised. It replaces the two-station cut made earlier that night, which is saved as the Git ref refs/fallback/two-stations.
+
+- Five stations in this order: Deposition, Lithography, Metrology, Etch, Test. Metrology moved before Etch because a bad film or print can usually be reworked before etch, and usually not after.
+- A wrong Deposition, Lithography or Etch call is -15. Deposition and Lithography damage stays hidden until Metrology.
+- Metrology: pass a good wafer 0, rework a good wafer -15, pass a bad wafer -20, rework a bad wafer +5.
+- Test: -5 weak from particles, then the limit throws out 0, 3 or 10 good chips and ships 5, 1 or 0 weak ones. More than 1 weak chip shipped means the order is rejected, whatever the yield. Best accepted run: 92.
+- These are game numbers, not industry numbers.
+- The other must-haves stay: job cards, results with jobs by major and next steps, phone and laptop, before and after quiz.
+- Look: keep the original one (system font, dark start and results, light stations, #FF671D accent, normal capitals, the original layout). Angel rejected a full restyle in the club's Instagram look on Nov 21: "I just wanted the drawings. That's it." Do not restyle the game.
+- Drawings: line drawings like the @pacific_scis posts, one offset orange block each, at the stations and on the job cards only. They animate to act out the player's choice, and respect reduced motion.
+- Of the extras, animations are in. The others are parked until after Dec 2.
+- Dates: publish by Tue Nov 24 (needs Angel's OK), freeze and playtest Wed Nov 25 to Sun Nov 29, top fix Mon Nov 30, slides uploaded Tue Dec 1.
+- The evaluation is reported against the original four targets, with the real number of testers.
+
 ## How a run works
 
 1. Start screen: the title, the line "How does a chip get made, and who makes it?", buttons to pick your major (Electrical Eng, Mechanical Eng, Computer Science, Chemistry, Physics, Business, Undecided) and a Start button.

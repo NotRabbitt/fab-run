@@ -1,2 +1,5 @@
 # Playtest quiz stays out of the public repo
 QUIZ.md
+
+# Local Claude app files, not part of the game
+.claude/

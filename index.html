@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fab Run</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Start screen: dark, pick a major, start the run -->
+  <section id="screen-start" class="screen dark active">
+    <div class="inner">
+      <h1 id="start-title"></h1>
+      <p id="start-tagline" class="tagline"></p>
+      <p id="start-intro"></p>
+      <div id="major-buttons"></div>
+      <p id="start-pick" class="hint"></p>
+      <a id="before-quiz" class="quiz-link hidden" target="_blank" rel="noopener"></a>
+      <button id="start-button" disabled></button>
+    </div>
+  </section>
+
+  <!-- Briefing screen: the order and the player's lens, before the first station -->
+  <section id="screen-briefing" class="screen dark">
+    <div class="inner">
+      <p id="brief-shift" class="tagline"></p>
+      <h2 id="brief-title"></h2>
+      <figure class="stage-photo">
+        <img id="brief-photo" src="" alt="">
+        <figcaption id="brief-photo-credit"></figcaption>
+      </figure>
+      <div class="brief-card">
+        <p id="brief-order-label" class="companies-heading"></p>
+        <p id="brief-order"></p>
+      </div>
+      <div class="brief-card">
+        <p id="brief-lens-label" class="companies-heading"></p>
+        <p id="brief-lens"></p>
+      </div>
+      <div class="brief-card">
+        <p id="brief-yield-label" class="companies-heading"></p>
+        <p id="brief-yield" class="big-number"></p>
+      </div>
+      <p id="brief-note" class="logo-note"></p>
+      <button id="begin-button"></button>
+    </div>
+  </section>
+
+  <!-- Station screen: light, reused by every station -->
+  <section id="screen-station" class="screen light">
+    <div class="inner">
+      <div class="progress" aria-hidden="true"><i id="progress-fill"></i></div>
+      <h2 id="station-name"></h2>
+      <figure class="stage-photo">
+        <img id="station-photo" src="" alt="">
+        <figcaption id="station-photo-credit"></figcaption>
+      </figure>
+      <p id="station-what"></p>
+      <div id="station-drawing"></div>
+      <p id="station-caption" class="drawing-label"></p>
+
+      <div id="station-decision">
+        <p id="station-task" class="task"></p>
+        <p id="station-lens" class="lens"></p>
+        <ul id="station-readings" class="readings hidden"></ul>
+        <p id="station-prompt"></p>
+        <div id="option-buttons"></div>
+      </div>
+
+      <div id="station-feedback" class="hidden">
+        <p id="feedback-text"></p>
+        <p id="feedback-chips" class="chips"></p>
+        <div class="job-card">
+          <p id="job-heading" class="job-heading"></p>
+          <h3 id="job-title"></h3>
+          <p id="job-what"></p>
+          <p id="job-majors"></p>
+          <p id="job-yours" class="yours hidden"></p>
+        </div>
+        <button id="continue-button"></button>
+      </div>
+
+      <div class="companies">
+        <p id="station-companies-heading" class="companies-heading"></p>
+        <div id="station-companies" class="logo-row"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results screen: dark, yield and verdict -->
+  <section id="screen-results" class="screen dark">
+    <div class="inner">
+      <h2 id="results-top"></h2>
+      <figure class="stage-photo">
+        <img id="results-photo" src="" alt="">
+        <figcaption id="results-photo-credit"></figcaption>
+      </figure>
+      <p id="results-major" class="tagline"></p>
+      <h3 id="results-jobs-heading" class="hidden"></h3>
+      <ul id="results-jobs" class="results-list careers"></ul>
+
+      <div class="wafer-box">
+        <h3 id="results-heading"></h3>
+        <p id="results-yield-label" class="yield-label"></p>
+        <p id="results-yield" class="big-number"></p>
+        <p id="results-verdict"></p>
+        <p id="results-shipped" class="hidden"></p>
+        <p id="results-time"></p>
+      </div>
+      <a id="after-quiz" class="quiz-link hidden" target="_blank" rel="noopener"></a>
+      <div class="companies">
+        <p id="results-companies-heading" class="companies-heading"></p>
+        <div id="results-companies" class="logo-row"></div>
+        <p id="logo-note" class="logo-note"></p>
+      </div>
+      <h3 id="results-steps-heading"></h3>
+      <ul id="results-steps" class="results-list"></ul>
+      <button id="play-again-button"></button>
+    </div>
+  </section>
+
+  <!-- Drawings. Each station has one scene. game.js copies the one it needs. -->
+
+  <template id="art-deposition">
+    <svg viewBox="0 0 320 180">
+      <g class="block"><path d="M18 162V62Q18 10 160 10Q298 10 298 62V162Z" transform="translate(12 12)"/></g>
+      <path class="line paper" pathLength="1" d="M18 162V62Q18 10 160 10Q298 10 298 62V162Z"/>
+      <path class="line" pathLength="1" d="M140 10V24H176V10M96 24H220V38H96ZM108 38V44M128 38V44M148 38V44M168 38V44M188 38V44M208 38V44"/>
+      <g class="rain">
+        <circle class="block" cx="108" cy="50" r="3.5"/><circle class="block" cx="128" cy="50" r="3.5"/>
+        <circle class="block" cx="148" cy="50" r="3.5"/><circle class="block" cx="168" cy="50" r="3.5"/>
+        <circle class="block" cx="188" cy="50" r="3.5"/><circle class="block" cx="208" cy="50" r="3.5"/>
+      </g>
+      <rect class="film block" x="70" y="66" width="176" height="64"/>
+      <path class="line thin dashed" d="M52 90H264"/>
+      <path class="line paper" pathLength="1" d="M66 130H250V144H66Z"/>
+      <path class="line" pathLength="1" d="M124 144V162M192 144V162"/>
+    </svg>
+  </template>
+
+  <template id="art-lithography">
+    <svg viewBox="0 0 320 180">
+      <g class="block"><path d="M18 162V48H98V10H218V48H298V162Z" transform="translate(12 12)"/></g>
+      <path class="line paper" pathLength="1" d="M18 162V48H98V10H218V48H298V162Z"/>
+      <path class="beam block" d="M142 42H174L242 136H74Z"/>
+      <path class="line" pathLength="1" d="M144 10V22H172V10M136 22H180L172 42H144Z"/>
+      <path class="line paper" pathLength="1" d="M72 70H244V82H72Z"/>
+      <path class="line thin" pathLength="1" d="M100 70V82M124 70V82M146 70V82M170 70V82M192 70V82M216 70V82"/>
+      <g>
+        <rect class="print solid" x="74" y="118" width="44" height="18"/>
+        <rect class="print solid" x="136" y="118" width="44" height="18"/>
+        <rect class="print solid" x="198" y="118" width="44" height="18"/>
+      </g>
+      <path class="line thin dashed" d="M74 108V120M118 108V120M136 108V120M180 108V120M198 108V120M242 108V120"/>
+      <path class="line paper" pathLength="1" d="M56 136H260V150H56Z"/>
+    </svg>
+  </template>
+
+  <template id="art-metrology">
+    <svg viewBox="0 0 320 180">
+      <g class="block"><path d="M12 162L42 14H274L304 162Z" transform="translate(12 12)"/></g>
+      <path class="line paper" pathLength="1" d="M12 162L42 14H274L304 162Z"/>
+      <path class="line" pathLength="1" d="M44 30H272"/>
+      <g class="measured">
+        <path class="line paper" pathLength="1" d="M78 128A80 24 0 1 0 238 128A80 24 0 1 0 78 128"/>
+        <path class="line thin" pathLength="1" d="M108 108V148M133 105V151M158 104V152M183 105V151M208 108V148M86 118H230M78 128H238M86 138H230"/>
+        <circle class="point block one" cx="108" cy="128" r="7"/>
+        <circle class="point block two" cx="158" cy="128" r="7"/>
+        <circle class="point block three" cx="208" cy="128" r="7"/>
+      </g>
+      <path class="approve line" pathLength="1" d="M236 70L250 84L276 52"/>
+      <g class="probe">
+        <path class="line paper" d="M140 30H176V56L166 70H150L140 56Z"/>
+        <path class="line thin dashed" d="M158 72V118"/>
+      </g>
+    </svg>
+  </template>
+
+  <template id="art-etch">
+    <svg viewBox="0 0 320 180">
+      <g class="block"><path d="M54 10H262L302 48V126L262 162H54L14 126V48Z" transform="translate(12 12)"/></g>
+      <path class="line paper" pathLength="1" d="M54 10H262L302 48V126L262 162H54L14 126V48Z"/>
+      <path class="line" pathLength="1" d="M78 28H238M100 28V20M158 28V20M216 28V20"/>
+      <g class="plasma">
+        <path class="line thin" d="M112 38L106 46L114 52L108 62M128 38L122 46L130 52L124 62"/>
+        <path class="line thin" d="M190 38L184 46L192 52L186 62M206 38L200 46L208 52L202 62"/>
+      </g>
+      <rect class="block" x="66" y="84" width="186" height="50"/>
+      <rect class="trench hollow" x="100" y="84" width="38" height="50"/>
+      <rect class="trench hollow" x="178" y="84" width="38" height="50"/>
+      <path class="residue block" d="M100 134V122L112 134ZM138 134V122L126 134ZM178 134V122L190 134ZM216 134V122L204 134Z"/>
+      <path class="line paper" pathLength="1" d="M66 70H100V84H66ZM138 70H178V84H138ZM216 70H252V84H216Z"/>
+      <path class="line paper" pathLength="1" d="M60 134H258V148H60Z"/>
+    </svg>
+  </template>
+
+  <template id="art-test">
+    <svg viewBox="0 0 320 180">
+      <g class="block"><path d="M18 10H298V154H278V166H246V154H70V166H38V154H18Z" transform="translate(12 12)"/></g>
+      <path class="line paper" pathLength="1" d="M18 10H298V154H278V166H246V154H70V166H38V154H18Z"/>
+      <path class="line" pathLength="1" d="M126 10V24H190V10M136 24L142 40M158 24V40M180 24L174 40"/>
+      <path class="line thin" d="M30 106H286"/>
+      <g class="before-c">
+        <circle class="good solid" cx="34" cy="94" r="5"/><circle class="good solid" cx="45" cy="94" r="5"/><circle class="good solid" cx="56" cy="94" r="5"/><circle class="good solid" cx="67" cy="94" r="5"/><circle class="good solid" cx="78" cy="94" r="5"/>
+      </g>
+      <g class="after-c">
+        <circle class="good solid" cx="102" cy="94" r="5"/><circle class="good solid" cx="114" cy="94" r="5"/><circle class="good solid" cx="126" cy="94" r="5"/><rect class="weak block" x="133" y="89" width="10" height="10"/><circle class="good solid" cx="150" cy="94" r="5"/><circle class="good solid" cx="162" cy="94" r="5"/><circle class="good solid" cx="174" cy="94" r="5"/><circle class="good solid" cx="186" cy="94" r="5"/>
+      </g>
+      <g class="after-b">
+        <circle class="good solid" cx="208" cy="94" r="5"/><rect class="weak block" x="214" y="89" width="10" height="10"/><circle class="good solid" cx="230" cy="94" r="5"/><rect class="weak block" x="236" y="89" width="10" height="10"/><rect class="weak block" x="247" y="89" width="10" height="10"/><circle class="good solid" cx="263" cy="94" r="5"/><rect class="weak block" x="269" y="89" width="10" height="10"/>
+      </g>
+      <path class="line thin dashed" d="M90 62V118M197 62V118M285 62V118"/>
+      <path class="limit-letters line thin" pathLength="1" d="M95 136C86 131 84 148 95 144M193 134V146H198C204 146 204 140 198 140H193H197C203 140 203 134 197 134ZM279 146L285 134L291 146M281 142H289"/>
+      <path class="gate line" d="M285 52V120M278 52H292"/>
+    </svg>
+  </template>
+
+  <script src="content.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
